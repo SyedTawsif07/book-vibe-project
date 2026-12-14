@@ -1,15 +1,30 @@
-import React from 'react';
+import React, { useContext, useState } from 'react';
 import { useLoaderData, useParams } from 'react-router';
+import { BookContext } from '../../context/BookProvier';
 
 const BookDetails = () => {
     const { id } = useParams();
     const books = useLoaderData();
     const expectedBook = books.find(book => book.bookId == Number(id));
-    const { bookName, author, image, review, totalPages, rating, category, tags, publisher, yearOfPublishing } = expectedBook;
+    const { bookName,
+        author,
+        image,
+        review,
+        totalPages,
+        rating,
+        category,
+        tags,
+        publisher,
+        yearOfPublishing
+    } = expectedBook;
+
+    const { handleMarkAsRead } = useContext(BookContext);
+    console.log(handleMarkAsRead);
+
 
     return (
         <div className="grid grid-cols-2 bg-base-100 shadow-sm p-6 gap-6 container mx-auto space-y-3 my-10">
-            <figure className="w-full flex items-center justify-center bg-gray-100">
+            <figure className="w-full flex items-center justify-center bg-gray-100 rounded-xl">
                 <img
                     src={image}
                     alt={bookName}
@@ -41,6 +56,16 @@ const BookDetails = () => {
                 <div className="flex flex-wrap justify-between text-sm text-gray-500">
                     <span>Publisher: {publisher}</span>
                     <span>Published: {yearOfPublishing}</span>
+                </div>
+
+                <div className="flex flex-wrap gap-3 mt-4">
+                    <button onClick={() => handleMarkAsRead(expectedBook)} className="btn bg-[#23BE0A] text-white border-none hover:bg-green-700 rounded-lg px-6">
+                        Mark as Read
+                    </button>
+
+                    <button className="btn btn-outline border-green-600 text-green-600 hover:bg-green-600 hover:text-white rounded-lg px-6">
+                        Add to Wishlist
+                    </button>
                 </div>
             </div>
         </div>

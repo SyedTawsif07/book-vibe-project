@@ -6,11 +6,14 @@ import { RouterProvider } from 'react-router';
 import Books from './pages/books/Books';
 import MainLayout from './Components/layout/MainLayout';
 import { router } from './Routes/Routes';
+import BookProvier from './context/BookProvier';
 
 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router}></RouterProvider>
+    <BookProvier>
+      <RouterProvider router={router}></RouterProvider>
+    </BookProvier>
   </StrictMode>,
 )
