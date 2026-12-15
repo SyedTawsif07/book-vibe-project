@@ -18,7 +18,7 @@ const BookDetails = () => {
         yearOfPublishing
     } = expectedBook;
 
-    const { handleMarkAsRead } = useContext(BookContext);
+    const { handleMarkAsRead, handleWishList } = useContext(BookContext);
     console.log(handleMarkAsRead);
 
 
@@ -63,7 +63,7 @@ const BookDetails = () => {
                         Mark as Read
                     </button>
 
-                    <button className="btn btn-outline border-green-600 text-green-600 hover:bg-green-600 hover:text-white rounded-lg px-6">
+                    <button onClick={() => handleWishList(expectedBook)} className="btn btn-outline border-green-600 text-green-600 hover:bg-green-600 hover:text-white rounded-lg px-6">
                         Add to Wishlist
                     </button>
                 </div>
